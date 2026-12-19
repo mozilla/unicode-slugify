@@ -9,6 +9,15 @@ from slugify import slugify, smart_text, SLUG_OK
 
 u = 'Ελληνικά'
 
+def test_whitespace_separators():
+    for separator in ('\t', '\r', '\n', '\r\n', '\v', '\f', '\x85'):
+        eq_(slugify('First' + separator + 'Second'), 'first-second')
+    eq_(slugify('A\tB', spaces=True), 'a b')
+    eq_(slugify('A\nB', space_replacement='_'), 'a_b')
+    eq_(slugify('A\tB', only_ascii=True), 'a-b')
+    eq_(slugify('a\x00b'), 'ab')
+
+
 def test_slugify():
     x = '-'.join([u, u])
     y = ' - '.join([u, u])
