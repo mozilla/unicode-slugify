@@ -32,7 +32,7 @@ def _sanitize(text, ok):
         cat = unicodedata.category(c)[0]
         if cat in 'LN' or c in ok:
             rv.append(c)
-        elif cat == 'Z':  # space
+        elif c.isspace():
             rv.append(' ')
     return ''.join(rv).strip()
 
