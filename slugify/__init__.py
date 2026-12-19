@@ -68,10 +68,10 @@ def slugify(s, ok=SLUG_OK, lower=True, spaces=False, only_ascii=False, space_rep
 
     """
 
-    if only_ascii and ok != SLUG_OK and hasattr(ok, 'decode'):
+    if only_ascii and ok != SLUG_OK:
         try:
-            ok.decode('ascii')
-        except UnicodeEncodeError:
+            smart_text(ok).encode('ascii')
+        except UnicodeError:
             raise ValueError(('You can not use "only_ascii=True" with '
                               'a non ascii available chars in "ok" ("%s" given)') % ok)
 
