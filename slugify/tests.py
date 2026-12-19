@@ -13,11 +13,6 @@ def test_slugify():
     x = '-'.join([u, u])
     y = ' - '.join([u, u])
 
-    @raises(ValueError)
-    def test_incoherent_ok_and_only_ascii_raises_an_error():
-        """Checks that only_ascii=True with non ascii "ok" chars actually raises an error."""
-        slugify('angry smiley !', ok='è_é', only_ascii=True)
-
     def check(x, y):
         eq_(slugify(x), y)
 
@@ -159,3 +154,8 @@ class SmartTextTestCase(unittest.TestCase):
         self.assertEqual(smart_text(1), '1')
         self.assertEqual(smart_text('foo'), 'foo')
         self.assertEqual(smart_text(u), u)
+
+
+@raises(ValueError)
+def test_incoherent_ok_and_only_ascii_raises_an_error():
+    slugify('foo bar', ok='é', only_ascii=True)
